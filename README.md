@@ -16,8 +16,7 @@ Sistem **Data Acquisition (DAQ)** dan pemantauan keamanan *real-time* untuk peng
 2. [Komponen dan Bahan yang Digunakan](#2-komponen-dan-bahan-yang-digunakan)
 3. [Cara Kerja Sistem](#3-cara-kerja-sistem)
 4. [Wiring Diagram & Skema Koneksi](#4-wiring-diagram--skema-koneksi)
-5. [Struktur Repositori](#5-struktur-repositori)
-6. [Roadmap Kemajuan Proyek](#6-roadmap-kemajuan-proyek)
+
 
 ---
 
@@ -313,38 +312,6 @@ flowchart LR
 
 ---
 
-## 5. Struktur Repositori
-
-```text
-ev-battery-vibration-daq/
-├── README.md                  # Dokumentasi utama proyek
-├── hardware/
-│   ├── schematics/            # File skema rangkaian (KiCad / Fritzing / PDF)
-│   └── calibration/           # Log kalibrasi shunt INA226 & ADXL345
-├── firmware-esp32/
-│   ├── src/                   # Kode utama FreeRTOS, driver SPI/I2C, WebSocket
-│   └── platformio.ini         # Konfigurasi board & dependensi library
-├── android-app/
-│   └── ...                    # Proyek Android Studio (Kotlin + OkHttp + Chart)
-└── docs/
-    ├── test-logs/             # Contoh hasil ekspor data CSV pengujian
-    └── images/                # Foto dokumentasi perakitan & pengujian shaker
-```
-
----
-
-## 6. Roadmap Kemajuan Proyek
-
-- [x] Perancangan arsitektur sistem, pemilihan komponen, dan pemetaan pin ESP32
-- [ ] Verifikasi *dry contact* pada *Heat & Smoke Detector* 12V dan uji *buck converter* 12V → 5V
-- [ ] Pelepasan resistor `R100` pada kedua modul INA226 & uji kalibrasi terhadap *clamp meter* DC dengan shunt 50A/75mV
-- [ ] Uji pembacaan simultan 3× ADXL345 (mode SPI 4-Wire) dan 2× INA226 (`0x40` & `0x41`)
-- [ ] Implementasi *firmware* ESP32 Dual-Core FreeRTOS + WebSocket Server (Access Point lokal)
-- [ ] Pengembangan aplikasi Android Studio (koneksi WebSocket, grafik *real-time*, *safety alert*, ekspor CSV)
-- [ ] Integrasi fisik perangkat pada mesin *shaker* (kolaborasi Tim Teknik Mesin) & pengujian awal tanpa beban
-- [ ] Pengujian akhir baterai EV, validasi data CSV, dan penyusunan laporan *Capstone*
-
----
 
 ## Tim Pengembang
 
