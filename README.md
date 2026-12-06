@@ -316,5 +316,5 @@ flowchart LR
 ## Tim Pengembang
 
 - Andre Ali Java (G1D023060)
-- Athaya
+- Athaya Naila
 - **Institusi:** Teknik Elektro — Universitas Bengkulu
