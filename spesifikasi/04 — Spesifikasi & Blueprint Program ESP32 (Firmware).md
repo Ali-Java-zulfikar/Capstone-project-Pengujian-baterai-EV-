@@ -85,18 +85,8 @@ struct SampleFrame {
 
 ---
 
-## 5. Batasan Ketat untuk Coding Agent (*Hard Constraints*)
 
-1. **DILARANG menggunakan `delay()`** di dalam task FreeRTOS — gunakan `vTaskDelayUntil()` pada `TaskSensorAcq` agar interval pencuplikan presisi, dan `vTaskDelay()` pada `TaskCommWS`.
-2. **DILARANG menggunakan pin ADC2** (`GPIO 0, 2, 4, 12, 13, 14, 15, 25, 26, 27`) untuk pembacaan analog karena Wi-Fi aktif. Pembacaan analog hanya boleh pada `GPIO 34` (dan cadangan `GPIO 33`).
-3. **DILARANG melakukan `while(1)` macet (*halt*) jika 1 sensor gagal deteksi** saat *boot* atau terlepas di tengah getaran *shaker* — tandai saja di flag `health` dan lanjutkan pembacaan sensor lain (*graceful degradation*).
-4. **DILARANG menggunakan konkatenasi `String` Arduino berulang** di dalam loop frekuensi tinggi (risiko *heap fragmentation* / *crash* ESP32). Gunakan `JsonDocument` (ArduinoJson v7) dan buffer `char[]` tetap saat serialisasi payload WebSocket.
-5. **Sinkronisasi `TARE_ACCEL`:** Saat perintah `TARE_ACCEL` diterima di Core 0, set `volatile bool requestTare = true`. Core 1 yang mengeksekusi pengambilan rata-rata 100 sampel tanpa menghentikan task komunikasi, lalu mengirim flag selesai agar Core 0 membalas `{ "type": "ack", "cmd": "TARE_ACCEL", "ok": true }`.
-6. **Validasi I2C Timeout:** Set `Wire.setTimeOut(50)` agar jika kabel I2C INA226 terlepas saat mesin *shaker* bergetar, `TaskSensorAcq` tidak macet permanen dan memicu *Watchdog Timer Reset* (WDT).
-
----
-
-## 6. Struktur Folder Firmware (PlatformIO)
+## 5. Struktur Folder Firmware (PlatformIO)
 ```text
 firmware-esp32/
 ├── platformio.ini
